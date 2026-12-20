@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run tests
+        run: python -m unittest discover -s tests -v
+      - name: Demo audit requirements (expected exit code 1)
+        run: |
+          set +e
+          python -m depaudit audit examples/messy-requirements.txt --format text
+          code=$?
+          test "$code" -eq 1
+      - name: Demo audit package.json as JSON (expected exit code 1)
+        run: |
+          set +e
+          python -m depaudit audit examples/package.json --format json -o "${RUNNER_TEMP}/depaudit.json"
+          code=$?
+          test "$code" -eq 1
+          test -s "${RUNNER_TEMP}/depaudit.json"
+      - name: Demo audit go.mod (expected exit code 1)
+        run: |
+          set +e
+          python -m depaudit audit examples/go.mod
+          code=$?
+          test "$code" -eq 1
+      - name: Demo audit CycloneDX SBOM (expected exit code 1)
+        run: |
+          set +e
+          python -m depaudit audit examples/cyclonedx.json
+          code=$?
+          test "$code" -eq 1
+      - name: Demo audit clean requirements (expected exit code 0)
+        run: python -m depaudit audit examples/clean-requirements.txt --format text
+      - name: Demo rules listing
+        run: python -m depaudit rules

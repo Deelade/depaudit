@@ -1,0 +1,19 @@
+{
+  "name": "dashboard-web",
+  "version": "1.4.0",
+  "dependencies": {
+    "express": "^4.18.2",
+    "lodash": "4.17.21",
+    "request": "^2.88.2",
+    "node-uuid": "*",
+    "left-pad": "latest",
+    "internal-ui": "file:../internal-ui",
+    "telemetry-sdk": "git+https://github.com/acme/telemetry-sdk.git",
+    "metrics-agent": "http://registry.internal.example/metrics-agent-1.0.0.tgz"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "webpack": "",
+    "temp-tool": "1.0.0-rc.1"
+  }
+}

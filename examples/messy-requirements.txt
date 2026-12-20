@@ -1,0 +1,13 @@
+# Internal analytics service dependencies
+requests>=2.31.0
+pycrypto==2.6.1
+Django==4.2.7
+flask
+urllib3==2.2.1
+git+https://github.com/psf/requests.git@main#egg=requests-git
+legacy-tool @ http://downloads.internal.example/legacy_tool-1.0.0-py3-none-any.whl
+-e ./local-utils
+numpy==1.26.4
+numpy==1.26.4
+-r base-requirements.txt
+pytest==8.0.0rc1

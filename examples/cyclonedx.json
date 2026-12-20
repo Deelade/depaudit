@@ -1,0 +1,62 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "application",
+      "name": "payments-api",
+      "version": "2.1.0"
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "name": "fastapi",
+      "version": "0.110.0",
+      "licenses": [{"license": {"id": "MIT"}}]
+    },
+    {
+      "type": "library",
+      "name": "cryptography",
+      "version": "42.0.5",
+      "licenses": [{"expression": "Apache-2.0 OR BSD-3-Clause"}]
+    },
+    {
+      "type": "library",
+      "name": "mysql-connector",
+      "version": "8.0.33",
+      "licenses": [{"license": {"id": "GPL-2.0-only"}}]
+    },
+    {
+      "type": "library",
+      "group": "acme",
+      "name": "internal-auth",
+      "version": "1.2.0",
+      "licenses": [{"license": {"name": "Acme Proprietary"}}]
+    },
+    {
+      "type": "library",
+      "group": "acme",
+      "name": "legacy-parser",
+      "licenses": [{"license": {"id": "AGPL-3.0-only"}}]
+    },
+    {
+      "type": "library",
+      "name": "unlicensed-util",
+      "version": "0.4.1"
+    },
+    {
+      "type": "library",
+      "name": "mystery-lib",
+      "version": "3.0.0",
+      "licenses": [{"license": {"id": "NOASSERTION"}}]
+    },
+    {
+      "type": "library",
+      "name": "fastapi",
+      "version": "0.110.0",
+      "licenses": [{"license": {"id": "MIT"}}]
+    }
+  ]
+}
